@@ -1,0 +1,82 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ------------------------------ */
+/* GLOBAL PREMIUM UI STYLES       */
+/* ------------------------------ */
+
+/* 1. Background Grid Pattern */
+body {
+  background-image: radial-gradient(#e5e7eb 1px, transparent 0);
+  background-size: 40px 40px;
+  background-color: #f9fafb;
+  font-family: 'Inter', sans-serif;
+}
+
+/* 2. Smooth transitions everywhere */
+* {
+  transition: all 0.2s ease;
+}
+
+/* 3. Remove scroll bar (optional clean look) */
+::-webkit-scrollbar {
+  width: 0;
+}
+
+/* 4. Heading smoothness */
+h1, h2, h3, h4 {
+  letter-spacing: -0.5px;
+}
+/* Add these styles to your global CSS file */
+
+@layer utilities {
+  .text-gradient {
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+  }
+  
+  .glass-effect {
+    @apply backdrop-blur-xl bg-white/10;
+  }
+  
+  .animate-float {
+    animation: float 6s ease-in-out infinite;
+  }
+  
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+  }
+  
+  .animate-spin-slow {
+    animation: spin 20s linear infinite;
+  }
+  
+  .animate-pulse-slow {
+    animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+}
+
+/* Smooth transitions */
+* {
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-cyan-500/30 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-cyan-500/50;
+}
